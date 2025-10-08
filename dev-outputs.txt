@@ -1,0 +1,14 @@
+internet_gateway_id = "igw-055a4adbca1560b1a"
+private_route_table_id = "rtb-058ea19fd43b247d8"
+private_subnet_ids = [
+  "subnet-05c064fb366543738",
+  "subnet-08fffac246a80e2c8",
+  "subnet-071f78dbf62fb6140",
+]
+public_route_table_id = "rtb-06d9e3586ca85d377"
+public_subnet_ids = [
+  "subnet-04007d7960e6a391c",
+  "subnet-076ca3cc1045449f8",
+  "subnet-0d5616054c6c5805f",
+]
+vpc_id = "vpc-0771e060c61df9ce0"

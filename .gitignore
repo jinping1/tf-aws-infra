@@ -1,5 +1,20 @@
-# Local .terraform directories
+# Terraform
+*.tfstate
+*.tfstate.*
 .terraform/
+.terraform.lock.hcl
+*.tfplan
+*.tfvars
+!terraform.tfvars.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
 
 # .tfstate files
 *.tfstate

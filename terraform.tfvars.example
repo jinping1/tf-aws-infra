@@ -1,0 +1,10 @@
+# 复制此文件为 terraform.tfvars 并填入实际值
+region             = "us-east-1"
+environment        = "dev"  # 或 "demo"
+vpc_cidr          = "10.0.0.0/16"
+availability_zones = ["us-east-1a", "us-east-1b", "us-east-1c"]
+
+# 如果要创建多个 VPC，使用不同的 CIDR
+# 第一个 VPC: 10.0.0.0/16
+# 第二个 VPC: 10.1.0.0/16
+# 第三个 VPC: 10.2.0.0/16
