@@ -29,16 +29,34 @@ resource "aws_route" "public_internet" {
   gateway_id             = aws_internet_gateway.main.id
 }
 
-# Associate public subnets with public route table
-resource "aws_route_table_association" "public" {
-  count          = length(aws_subnet.public)
-  subnet_id      = aws_subnet.public[count.index].id
+# --- Public ---
+resource "aws_route_table_association" "public_1" {
+  subnet_id      = aws_subnet.public[0].id
   route_table_id = aws_route_table.public.id
 }
 
-# Associate private subnets with private route table
-resource "aws_route_table_association" "private" {
-  count          = length(aws_subnet.private)
-  subnet_id      = aws_subnet.private[count.index].id
+resource "aws_route_table_association" "public_2" {
+  subnet_id      = aws_subnet.public[1].id
+  route_table_id = aws_route_table.public.id
+}
+
+resource "aws_route_table_association" "public_3" {
+  subnet_id      = aws_subnet.public[2].id
+  route_table_id = aws_route_table.public.id
+}
+
+# --- Private ---
+resource "aws_route_table_association" "private_1" {
+  subnet_id      = aws_subnet.private[0].id
+  route_table_id = aws_route_table.private.id
+}
+
+resource "aws_route_table_association" "private_2" {
+  subnet_id      = aws_subnet.private[1].id
+  route_table_id = aws_route_table.private.id
+}
+
+resource "aws_route_table_association" "private_3" {
+  subnet_id      = aws_subnet.private[2].id
   route_table_id = aws_route_table.private.id
 }
