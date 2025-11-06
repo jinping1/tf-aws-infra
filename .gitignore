@@ -5,6 +5,7 @@
 .terraform.lock.hcl
 *.tfplan
 *.tfvars
+*.pem
 !terraform.tfvars.example
 
 # OS
