@@ -46,3 +46,8 @@ variable "custom_ami_id" {
   default     = ""
   description = "Custom AMI ID. If empty, will use the latest custom AMI"
 }
+variable "db_password" {
+  description = "Password for RDS master user"
+  type        = string
+  sensitive   = true
+}
