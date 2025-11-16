@@ -143,7 +143,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_low" {
   namespace           = "AWS/EC2"
   period              = 60
   statistic           = "Average"
-  threshold           = 25
+  threshold           = 3
   alarm_description   = "Scale down when CPU < 3% for 2 minutes"
   dimensions = {
     AutoScalingGroupName = aws_autoscaling_group.csye6225_asg.name
