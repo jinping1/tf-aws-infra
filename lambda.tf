@@ -10,7 +10,7 @@ source_code_hash = filebase64sha256("${path.module}/../serverless/build/libs/ema
   environment {
     variables = {
       SES_FROM         = "no-reply@jinpingdemo.xyz"
-      VERIFY_BASE_URL  = "https://demo.jinpingdemo.xyz/validateEmail"
+      VERIFY_BASE_URL  = "http://demo.jinpingdemo.xyz/validateEmail"
     }
   }
 }

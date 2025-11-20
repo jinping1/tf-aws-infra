@@ -28,6 +28,18 @@ resource "aws_launch_template" "csye6225_lt" {
     name = aws_iam_instance_profile.ec2_profile.name
   }
 
+  block_device_mappings {
+    device_name = "/dev/xvda"
+
+    ebs {
+      delete_on_termination = true
+      volume_size           = 20
+      volume_type           = "gp3"
+      encrypted             = true
+      kms_key_id            = aws_kms_key.ec2.arn   # 使用 EC2 的 KMS key
+    }
+  }
+
   network_interfaces {
     associate_public_ip_address = true
     security_groups             = [aws_security_group.application.id]
@@ -37,7 +49,7 @@ resource "aws_launch_template" "csye6225_lt" {
     db_host         = aws_db_instance.csye6225_db.address
     db_name         = "csye6225"
     db_user         = "csye6225"
-    db_pass         = var.db_password
+    db_secret_id   = aws_secretsmanager_secret.db_password_secret.id
     s3_bucket_name = aws_s3_bucket.private_bucket.id 
     aws_region = var.region 
     environment = var.environment

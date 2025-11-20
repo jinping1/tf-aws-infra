@@ -19,3 +19,8 @@ variable "webapp_role_arn" {
   type        = string
   default     = "arn:aws:iam::521538197195:role/ec2-role-csye6225"
 }
+
+resource "random_password" "db_password" {
+  length  = 16
+  special = true
+}

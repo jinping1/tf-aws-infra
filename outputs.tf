@@ -131,3 +131,23 @@ output "launch_template_name" {
   description = "Launch Template name"
   value       = aws_launch_template.csye6225_lt.name
 }
+
+output "kms_ec2_key_arn" {
+  description = "KMS key ARN for EC2 encryption"
+  value       = aws_kms_key.ec2.arn
+}
+
+output "kms_rds_key_arn" {
+  description = "KMS key ARN for RDS encryption"
+  value       = aws_kms_key.rds.arn
+}
+
+output "kms_s3_key_arn" {
+  description = "KMS key ARN for S3 bucket encryption"
+  value       = aws_kms_key.s3.arn
+}
+
+output "kms_secrets_key_arn" {
+  description = "KMS key ARN for Secrets Manager encryption"
+  value       = aws_kms_key.secrets.arn
+}

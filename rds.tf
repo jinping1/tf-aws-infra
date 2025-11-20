@@ -25,6 +25,8 @@ resource "aws_db_instance" "csye6225_db" {
   engine                  = "mysql"
   engine_version          = "8.0"
   instance_class          = "db.t3.micro"
+  storage_encrypted = true               # 新增
+  kms_key_id        = aws_kms_key.rds.arn  # 新增
   allocated_storage       = 20
   username                = "csye6225"
   password                = var.db_password

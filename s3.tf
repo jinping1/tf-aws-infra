@@ -13,6 +13,16 @@ resource "aws_s3_bucket" "private_bucket" {
   }
 }
 
+resource "aws_s3_bucket_server_side_encryption_configuration" "private_bucket_sse" {
+  bucket = aws_s3_bucket.private_bucket.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.s3.arn   # 使用你的 S3 用 KMS Key
+    }
+  }
+}
 
 
 # Enable default AES256 encryption

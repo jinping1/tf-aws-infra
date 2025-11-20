@@ -51,3 +51,29 @@ variable "db_password" {
   type        = string
   sensitive   = true
 }
+
+variable "kms_admin_arn" {
+  description = "KMS 管理员的 IAM ARN（例如你自己的 IAM User 或 Admin Role）。如果留空则默认 root 账户。"
+  type        = string
+  default     = ""
+}
+
+variable "kms_user_arns" {
+  description = <<EOT
+允许使用 KMS key 进行加解密的 IAM ARN 列表。
+例如：
+[
+  "arn:aws:iam::521538197195:role/lambda-email-role",
+  "arn:aws:iam::521538197195:role/ec2-role-csye6225",
+]
+EOT
+  type = list(string)
+}
+
+variable "kms_tags_common" {
+  description = "所有 KMS Keys 共用的 tags（比如 project/env）"
+  type        = map(string)
+  default     = {
+    project = "csye6225"
+  }
+}

@@ -11,6 +11,36 @@ exec 2>&1
 
 echo "Starting user data script execution at $(date)"
 
+
+# ============================================
+# Retrieve DB password from Secrets Manager ✅【新增】
+# ============================================
+# 这里依赖两个变量由 Terraform 传入：
+#   - ${db_secret_id}  : Secrets Manager 的 secret ID/name/ARN
+#   - ${aws_region}    : 区域，例如 us-east-1
+echo "Fetching DB password from Secrets Manager: ${db_secret_id} in region ${aws_region}..."
+
+# 如果你在 AMI 里已经装了 awscli，可以不再安装；若不放心可以取消下面两行的注释
+# apt-get update -y
+# apt-get install -y awscli jq
+
+DB_PASSWORD=$(aws secretsmanager get-secret-value \
+  --secret-id "${db_secret_id}" \
+  --region "${aws_region}" \
+  --query SecretString \
+  --output text)
+
+if [ -z "$DB_PASSWORD" ]; then
+  echo "❌ Failed to retrieve DB password from Secrets Manager"
+  exit 1
+fi
+
+echo "✅ Successfully retrieved DB password from Secrets Manager"
+
+
+
+
+
 # ============================================
 # Write Spring Boot environment variables
 # ============================================
